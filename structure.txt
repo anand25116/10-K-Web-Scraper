@@ -1,8 +1,0 @@
-SEC-Filings-Scraper/
-│
-├── README.md
-├── requirements.txt
-├── scraper.py
-├── data/
-│   └── filings.csv
-└── utils.py  (optional: helper functions)

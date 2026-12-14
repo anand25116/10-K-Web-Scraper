@@ -1,0 +1,34 @@
+name: sec_fundamentals
+version: "1.0.0"
+config-version: 2
+profile: sec_fundamentals
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  bronze_dir: "../data/bronze"
+  first_fiscal_year: 2015
+
+seeds:
+  sec_fundamentals:
+    companies:
+      +column_types: {ticker: varchar, short_name: varchar, sector: varchar}
+    concept_map:
+      +column_types: {metric: varchar, concept: varchar, priority: integer, unit: varchar, period_type: varchar}
+
+models:
+  sec_fundamentals:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

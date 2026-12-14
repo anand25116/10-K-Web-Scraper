@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fct_fundamentals
+    description: One value per company, fiscal year and metric, traced to its XBRL concept.
+    columns:
+      - name: ticker
+        tests: [not_null]
+      - name: fiscal_year
+        tests: [not_null]
+      - name: metric
+        tests:
+          - accepted_values:
+              values: [revenue, gross_profit, operating_income, net_income, operating_cash_flow, capex,
+                       research_and_development, eps_diluted, assets, liabilities, equity,
+                       liabilities_and_equity, cash]
+      - name: sector
+        tests:
+          - accepted_values:
+              values: [Technology, Communications, Consumer, Healthcare, Industrials, Energy]
+
+  - name: mart_company_year
+    columns:
+      - name: revenue
+        tests: [positive]
+      - name: assets
+        tests: [positive]
+      - name: gross_margin
+        tests:
+          - between: {min_value: -1, max_value: 1, config: {severity: warn}}
+      - name: operating_margin
+        tests:
+          - between: {min_value: -2, max_value: 1, config: {severity: warn}}
+      - name: days_to_file
+        tests:
+          - between: {min_value: 0, max_value: 400}
+
+  - name: mart_concept_usage
+  - name: mart_pipeline_stats
