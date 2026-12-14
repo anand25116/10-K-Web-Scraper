@@ -1,39 +1,39 @@
-ticker,short_name,sector
-AAPL,Apple,Technology
-MSFT,Microsoft,Technology
-NVDA,Nvidia,Technology
-ORCL,Oracle,Technology
-ADBE,Adobe,Technology
-CRM,Salesforce,Technology
-INTC,Intel,Technology
-CSCO,Cisco,Technology
-GOOGL,Alphabet,Communications
-META,Meta,Communications
-NFLX,Netflix,Communications
-DIS,Disney,Communications
-VZ,Verizon,Communications
-T,AT&T,Communications
-AMZN,Amazon,Consumer
-WMT,Walmart,Consumer
-COST,Costco,Consumer
-HD,Home Depot,Consumer
-MCD,McDonald's,Consumer
-NKE,Nike,Consumer
-SBUX,Starbucks,Consumer
-TGT,Target,Consumer
-KO,Coca-Cola,Consumer
-PEP,PepsiCo,Consumer
-PG,Procter & Gamble,Consumer
-JNJ,Johnson & Johnson,Healthcare
-PFE,Pfizer,Healthcare
-MRK,Merck,Healthcare
-LLY,Eli Lilly,Healthcare
-ABBV,AbbVie,Healthcare
-UNH,UnitedHealth,Healthcare
-BA,Boeing,Industrials
-CAT,Caterpillar,Industrials
-HON,Honeywell,Industrials
-UPS,UPS,Industrials
-GE,GE Aerospace,Industrials
-XOM,ExxonMobil,Energy
-CVX,Chevron,Energy
+ticker,cik,short_name,sector
+AAPL,320193,Apple,Technology
+MSFT,789019,Microsoft,Technology
+NVDA,1045810,Nvidia,Technology
+ORCL,1341439,Oracle,Technology
+ADBE,796343,Adobe,Technology
+CRM,1108524,Salesforce,Technology
+INTC,50863,Intel,Technology
+CSCO,858877,Cisco,Technology
+GOOGL,1652044,Alphabet,Communications
+META,1326801,Meta,Communications
+NFLX,1065280,Netflix,Communications
+DIS,1744489,Disney,Communications
+VZ,732712,Verizon,Communications
+T,732717,AT&T,Communications
+AMZN,1018724,Amazon,Consumer
+WMT,104169,Walmart,Consumer
+COST,909832,Costco,Consumer
+HD,354950,Home Depot,Consumer
+MCD,63908,McDonald's,Consumer
+NKE,320187,Nike,Consumer
+SBUX,829224,Starbucks,Consumer
+TGT,27419,Target,Consumer
+KO,21344,Coca-Cola,Consumer
+PEP,77476,PepsiCo,Consumer
+PG,80424,Procter & Gamble,Consumer
+JNJ,200406,Johnson & Johnson,Healthcare
+PFE,78003,Pfizer,Healthcare
+MRK,310158,Merck,Healthcare
+LLY,59478,Eli Lilly,Healthcare
+ABBV,1551152,AbbVie,Healthcare
+UNH,731766,UnitedHealth,Healthcare
+BA,12927,Boeing,Industrials
+CAT,18230,Caterpillar,Industrials
+HON,773840,Honeywell,Industrials
+UPS,1090727,UPS,Industrials
+GE,40545,GE Aerospace,Industrials
+XOM,34088,ExxonMobil,Energy
+CVX,93410,Chevron,Energy

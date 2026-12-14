@@ -5,7 +5,7 @@
 * WMT: fiscal years end in late January (FY2023 ends 2024-01-31); it switches revenue tag from
   SalesRevenueNet to RevenueFromContractWithCustomerExcludingAssessedTax, and in the overlap
   year reports both.
-* NKE: not in the ticker list, so ingest must skip it and record it as missing.
+* NKE: EDGAR has no company facts for it (404), so ingest must skip it and record it as missing.
 """
 
 import datetime as dt
@@ -83,6 +83,7 @@ def build_facts(ticker: str) -> dict:
 class FakeResponse:
     def __init__(self, payload, status_code=200):
         self._payload, self.status_code = payload, status_code
+        self.text = str(payload)
 
     def raise_for_status(self):
         if self.status_code >= 400:
@@ -98,11 +99,10 @@ class FakeSession:
 
     def get(self, url, headers=None, timeout=None):
         self.calls.append((url, headers))
-        if url.endswith("company_tickers.json"):
-            return FakeResponse({str(i): {"cik_str": cik, "ticker": t, "title": t}
-                                 for i, (t, cik) in enumerate(CIKS.items())})
         cik = int(url.rsplit("CIK", 1)[1].split(".")[0])
-        ticker = next(t for t, c in CIKS.items() if c == cik)
+        ticker = next((t for t, c in CIKS.items() if c == cik), None)
+        if ticker is None:
+            return FakeResponse({}, 404)
         if "/companyfacts/" in url:
             return FakeResponse(build_facts(ticker))
         if "/submissions/" in url:

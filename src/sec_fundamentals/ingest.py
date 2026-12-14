@@ -1,7 +1,6 @@
 """Ingest XBRL company facts and filing metadata from SEC EDGAR into a bronze parquet layer.
 
 Sources (SEC EDGAR APIs, no key needed, but SEC requires a User-Agent naming you and an email):
-  * https://www.sec.gov/files/company_tickers.json           ticker -> CIK
   * https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json   every XBRL fact a company filed
   * https://data.sec.gov/submissions/CIK##########.json      company profile (SIC, fiscal year end)
 
@@ -30,7 +29,6 @@ import requests
 
 log = logging.getLogger("ingest")
 
-TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 TAXONOMIES = ("us-gaap", "dei")
@@ -61,7 +59,7 @@ class Client:
                 if resp.status_code == 404:
                     raise FileNotFoundError(url)
                 if resp.status_code in (403, 429, 500, 502, 503, 504):
-                    raise requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
+                    raise requests.HTTPError(f"HTTP {resp.status_code}: {resp.text[:200]!r}", response=resp)
                 resp.raise_for_status()
                 return resp.json()
             except requests.RequestException as exc:
@@ -136,15 +134,12 @@ def run(bronze_dir: Path, companies_csv: Path, client: Client) -> dict:
     run_dir = bronze_dir / f"run={run_id}"
     (run_dir / "facts").mkdir(parents=True)
 
-    tickers = {v["ticker"].upper(): int(v["cik_str"]) for v in client.get_json(TICKERS_URL).values()}
+    # CIKs come from the seed: they never change, while tickers do (and the ticker file lives on
+    # www.sec.gov, which is stricter with automated clients than the data.sec.gov APIs).
     profiles, summary, missing = [], [], []
     for company in read_companies(companies_csv):
         ticker = company["ticker"].upper()
-        cik = tickers.get(ticker)
-        if cik is None:
-            log.warning("%s is not in SEC's ticker list, skipping", ticker)
-            missing.append(ticker)
-            continue
+        cik = int(company["cik"])
         try:
             facts = client.get_json(FACTS_URL.format(cik=cik))
         except FileNotFoundError:

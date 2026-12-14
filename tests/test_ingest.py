@@ -19,8 +19,8 @@ def test_flatten_keeps_every_fact_with_its_concept():
 
 def test_run_writes_bronze_and_records_missing(tmp_path):
     companies = tmp_path / "companies.csv"
-    companies.write_text("ticker,short_name,sector\nAAPL,Apple,Technology\nWMT,Walmart,Consumer\n"
-                         "NKE,Nike,Consumer\n")
+    companies.write_text("ticker,cik,short_name,sector\nAAPL,320193,Apple,Technology\nWMT,104169,Walmart,Consumer\n"
+                         "NKE,320187,Nike,Consumer\n")
     session = FakeSession()
     client = ingest.Client("Test Person test@example.com", session=session, min_interval=0)
     state = ingest.run(tmp_path / "bronze", companies, client)

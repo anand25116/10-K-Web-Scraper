@@ -19,7 +19,7 @@ def built(tmp_path_factory):
     root = tmp_path_factory.mktemp("pipeline")
     bronze, db = root / "bronze", root / "warehouse.duckdb"
     companies = root / "companies.csv"
-    companies.write_text("ticker,short_name,sector\nAAPL,Apple,Technology\nWMT,Walmart,Consumer\n")
+    companies.write_text("ticker,cik,short_name,sector\nAAPL,320193,Apple,Technology\nWMT,104169,Walmart,Consumer\n")
     for _ in range(2):  # two runs: staging must read only the latest snapshot per company
         ingest.run(bronze, companies, ingest.Client("Test test@example.com", session=FakeSession(), min_interval=0))
 

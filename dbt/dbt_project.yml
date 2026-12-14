@@ -17,7 +17,7 @@ vars:
 seeds:
   sec_fundamentals:
     companies:
-      +column_types: {ticker: varchar, short_name: varchar, sector: varchar}
+      +column_types: {ticker: varchar, cik: bigint, short_name: varchar, sector: varchar}
     concept_map:
       +column_types: {metric: varchar, concept: varchar, priority: integer, unit: varchar, period_type: varchar}
 
